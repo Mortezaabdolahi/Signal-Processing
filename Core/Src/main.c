@@ -815,6 +815,7 @@ void Processing_Task(void *argument)
 			p.FallTime_us
 		};
 		
+		 uint8_t sn_sr_status = getSn_SR(sock_Num);
 		 Frequency = (float)p.frequency;
 		 Max = (float)p.VMax;
 		 Min = (float)p.VMin;
@@ -822,10 +823,12 @@ void Processing_Task(void *argument)
 	   Duty_Cycle =(float)p.Duty;
 		 RiseTime_us=(float)p.RiseTime_us;
 		 FallTime_us=(float)p.FallTime_us;
+		
 		UART_Frame[0]=0xAA;
 		UART_Frame[1]=3+sizeof(param);
 		UART_Frame[2]=0x02;
-		memcpy(&UART_Frame[3],param,sizeof(param));
+		UART_Frame[3]=(uint8_t)sn_sr_status;
+		memcpy(&UART_Frame[4],param,sizeof(param));
 		osMessageQueuePut(Queue_ONE_ADC,ADC_Buffer,0,0);
 
   }
@@ -866,7 +869,7 @@ void TCP_Task(void *argument)
 		}	
 				
 		  if(Tcp_Con_Status) send(sock_Num,TCP_Buffer,frame_len);
-		  HAL_UART_Transmit(&huart1,UART_Frame,3+sizeof(UART_Frame),100);
+		  HAL_UART_Transmit(&huart1,UART_Frame,4+sizeof(UART_Frame),100);
 		  osDelay(50);
 			HAL_TIM_Base_Start(&htim2);
 	    HAL_ADC_Start_DMA(&hadc1,(uint32_t*)&ADC_Now,1);
