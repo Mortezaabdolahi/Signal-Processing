@@ -1,5 +1,76 @@
-.vs
-.elf.
-.map
-MDK-ARM
+# ================================================================
+# STM32 & C# Host App Monorepo Git Ignore
+# ================================================================
+
+# --- IDEs & Editors (Local settings) ---
+.vs/
+.vscode/
+.idea/
+.settings/
+.metadata/
 .mxproject
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.cache
+*.swp
+*.swo
+
+# --- STM32 / Embedded Build Artifacts ---
+# Objects and intermediate files in any depth
+**/[Dd]ebug/
+**/[Rr]elease/
+**/[Bb]uild/
+**/[Oo]ut/
+**/Objects/
+**/Listings/
+
+# Specific extensions
+*.o
+*.obj
+*.d
+*.crf
+*.dep
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.lss
+*.log
+*.htm
+*.lnp
+*.iex
+*.tra
+
+# --- Keil MDK-ARM Specific ---
+MDK-ARM/
+*.dbgconf
+*.uvoptx
+*.uvguix.*
+*.scvd
+*.sct.bak
+
+# --- C# / .NET / Visual Studio ---
+**/[Bb]in/
+**/[Oo]bj/
+packages/
+TestResults/
+*.trx
+*.nupkg
+*.snupkg
+*.VC.db
+*.VC.opendb
+
+# --- OS & System Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Backup and Temp ---
+*.bak
+*.tmp
+*.temp
